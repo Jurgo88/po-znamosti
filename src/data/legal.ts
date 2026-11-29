@@ -1,10 +1,10 @@
 /**
  * Údaje prevádzkovateľa pre stránky Ochrana súkromia a Podmienky.
- * TODO pred betou: doplniť meno/firmu a kontaktný e-mail prevádzkovateľa.
+ * Zatiaľ projekt poznamosti.sk; firmu doplniť, keď vznikne.
  */
 export const OPERATOR = {
-  name: "[meno alebo firma prevádzkovateľa]",
-  email: "[kontaktný e-mail]",
+  name: "poznamosti.sk",
+  email: "info@poznamosti.sk",
 };
 
-export const LEGAL_UPDATED = "22. 11. 2026";
+export const LEGAL_UPDATED = "29. 11. 2026";
