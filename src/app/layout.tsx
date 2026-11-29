@@ -4,6 +4,7 @@ import { Ubuntu } from "next/font/google";
 import { getCurrentUser } from "@/lib/session";
 import { DesktopNav, MobileTabBar, ProfileLink } from "@/components/nav";
 import { IconPlus } from "@/components/icons";
+import { InstallPrompt, ServiceWorkerRegister } from "@/components/pwa";
 import "./globals.css";
 
 const ubuntu = Ubuntu({
@@ -15,6 +16,19 @@ const ubuntu = Ubuntu({
 export const metadata: Metadata = {
   title: "Po známosti",
   description: "Nájdi overených remeselníkov a služby cez ľudí, ktorých poznáš.",
+  applicationName: "Po známosti",
+  // iPhone: spustenie z plochy bez lišty Safari, vlastný názov a ikona.
+  appleWebApp: {
+    capable: true,
+    title: "Po známosti",
+    statusBarStyle: "default",
+  },
+  icons: {
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  formatDetection: { telephone: false },
+  // Staršie iOS poznajú len pôvodný názov značky.
+  other: { "apple-mobile-web-app-capable": "yes" },
 };
 
 // Celá aplikácia závisí od prihlásenia, nič sa negeneruje staticky.
@@ -76,7 +90,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             )}
           </nav>
         </header>
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-10">{children}</main>
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+          {user && <InstallPrompt />}
+          {children}
+        </main>
         <footer className={`border-t border-hair bg-white ${user ? "pb-20 sm:pb-0" : ""}`}>
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-6 text-xs text-muted sm:px-6">
             <p className="flex items-center gap-2">
@@ -94,6 +111,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </footer>
         {user && <MobileTabBar />}
+        <ServiceWorkerRegister />
       </body>
     </html>
   );
