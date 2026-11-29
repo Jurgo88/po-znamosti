@@ -6,6 +6,7 @@ import { DeleteAccount } from "./delete-account";
 import { Avatar } from "@/components/avatar";
 import { PageHead } from "@/components/page-head";
 import { IconUser } from "@/components/icons";
+import { InstallSection } from "@/components/pwa";
 
 export default async function ProfilePage({
   searchParams,
@@ -44,6 +45,7 @@ export default async function ProfilePage({
         }}
       />
       {!isNew && <ProfileServices userId={user.id} highlight={Boolean(sluzby)} />}
+      <InstallSection />
       {!isNew && (
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-hair pt-6">
           <form action={signOut}>

@@ -4,7 +4,7 @@ import { Ubuntu } from "next/font/google";
 import { getCurrentUser } from "@/lib/session";
 import { DesktopNav, MobileTabBar, ProfileLink } from "@/components/nav";
 import { IconPlus } from "@/components/icons";
-import { InstallPrompt, ServiceWorkerRegister } from "@/components/pwa";
+import { INSTALL_CAPTURE_SCRIPT, InstallPrompt, ServiceWorkerRegister } from "@/components/pwa";
 import "./globals.css";
 
 const ubuntu = Ubuntu({
@@ -66,6 +66,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="sk">
       <body className={`${ubuntu.variable} flex min-h-dvh flex-col bg-surface font-sans text-ink antialiased`}>
+        <script dangerouslySetInnerHTML={{ __html: INSTALL_CAPTURE_SCRIPT }} />
         <header className="sticky top-0 z-20 border-b border-hair bg-white/95 backdrop-blur">
           <nav className="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-6 px-4 sm:px-6">
             <div className="flex items-center gap-8">
@@ -91,7 +92,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </nav>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
-          {user && <InstallPrompt />}
+          <InstallPrompt />
           {children}
         </main>
         <footer className={`border-t border-hair bg-white ${user ? "pb-20 sm:pb-0" : ""}`}>
