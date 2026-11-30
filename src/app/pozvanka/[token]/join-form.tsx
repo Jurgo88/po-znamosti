@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const ERRORS: Record<string, string> = {
   email: "Zadaj platný e-mail.",
+  heslo: "Heslo musí mať aspoň 8 znakov.",
   vypnute: "Registrácia cez pozvánku je vypnutá.",
   chyba: "Registrácia sa nepodarila. Skús to znova.",
 };
@@ -27,6 +28,22 @@ export function JoinForm({
           Tvoj e-mail
         </label>
         <input id="email" name="email" type="email" required autoComplete="email" className="input" />
+      </div>
+      <div>
+        <label htmlFor="password" className="label">
+          Heslo
+        </label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          minLength={8}
+          maxLength={128}
+          autoComplete="new-password"
+          className="input"
+        />
+        <p className="mt-1 text-xs text-muted">Aspoň 8 znakov. Budeš ním prihlasovať.</p>
       </div>
       {error === "ucet" ? (
         <p className="text-sm text-red-700">

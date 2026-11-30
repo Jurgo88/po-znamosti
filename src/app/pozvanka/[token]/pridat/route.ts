@@ -6,7 +6,7 @@ import { getAuth } from "@/lib/auth";
 import { getBaseUrl } from "@/lib/url";
 
 /**
- * Registrácia cez pozvánku bez e-mailového odkazu (INVITE_LOGIN=1).
+ * Registrácia cez pozvánku e-mailom a heslom, bez e-mailového odkazu (INVITE_LOGIN=1).
  *
  * Obyčajný POST z formulára + presmerovanie 303: funguje bez JavaScriptu,
  * vo vstavaných prehliadačoch aj so stránkou otvorenou pred novým nasadením
@@ -29,6 +29,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ tok
   const parsed = z.string().trim().toLowerCase().email().max(200).safeParse(form.get("email"));
   if (!parsed.success) return back("email");
   const email = parsed.data;
+  const password = form.get("password");
+  if (typeof password !== "string" || password.length < 8 || password.length > 128)
+    return back("heslo");
 
   const db = getDb();
   const inv = await db.query.invite.findFirst({
@@ -43,16 +46,23 @@ export async function POST(request: Request, { params }: { params: Promise<{ tok
   if (await db.query.user.findFirst({ where: eq(schema.user.email, email), columns: { id: true } }))
     return back("ucet");
 
-  // Better Auth vytvorí prihlasovací odkaz; namiesto e-mailu naň človeka rovno pošleme.
-  let url: string | undefined;
-  await getAuth({ captureMagicLink: (u) => (url = u), baseURL: base }).api.signInMagicLink({
-    body: {
-      email,
-      callbackURL: invitePath,
-      newUserCallbackURL: `/profil?next=${encodeURIComponent(invitePath)}`,
-    },
-    headers: request.headers,
+  // Verejná cesta /sign-up/email je vypnutá; zo servera ju po kontrole pozvánky zavoláme priamo.
+  let cookies: string[];
+  try {
+    const { headers } = await getAuth({ baseURL: base }).api.signUpEmail({
+      body: { email, password, name: "" },
+      headers: request.headers,
+      returnHeaders: true,
+    });
+    cookies = headers.getSetCookie();
+  } catch {
+    return back("chyba");
+  }
+  if (!cookies.length) return back("chyba");
+
+  const res = new Headers({
+    Location: `${base}/profil?next=${encodeURIComponent(invitePath)}`,
   });
-  if (!url) return back("chyba");
-  return Response.redirect(url, 303);
+  for (const c of cookies) res.append("Set-Cookie", c);
+  return new Response(null, { status: 303, headers: res });
 }

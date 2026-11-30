@@ -1,4 +1,6 @@
 import { signOut } from "@/app/actions";
+import { hasPassword } from "@/lib/password";
+import { PasswordForm } from "./password-form";
 import { requireUser } from "@/lib/session";
 import { ProfileForm } from "./profile-form";
 import { ProfileServices } from "./services";
@@ -45,6 +47,7 @@ export default async function ProfilePage({
         }}
       />
       {!isNew && <ProfileServices userId={user.id} highlight={Boolean(sluzby)} />}
+      {!isNew && <PasswordForm hasPassword={await hasPassword(user.id)} />}
       <InstallSection />
       {!isNew && (
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-hair pt-6">
