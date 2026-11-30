@@ -23,6 +23,11 @@ npm run dev                           # http://localhost:3000
 
 Bez `RESEND_API_KEY` sa prihlasovací odkaz neposiela, ale vypíše sa do konzoly, kde beží `npm run dev`.
 
+## Prihlásenie
+
+- **E-mail a heslo** (hlavný spôsob). Heslo si človek nastaví pri registrácii cez pozvánku alebo v profile. Verejná registrácia (`/api/auth/sign-up/email`) je vypnutá, účet vznikne len cez pozvánku.
+- **Odkaz na e-mail** (magic link). Kým Resend nemá overenú doménu, príde len vlastníkovi účtu Resend. Zabudnuté heslo sa zatiaľ obnoviť nedá; po overení domény pribudne obnova e-mailom.
+
 Ukážka produkčného buildu priamo vo Workers runtime: `npm run preview`.
 
 ## Zmena databázy
@@ -76,17 +81,3 @@ src/
   lib/                  auth, e-mail, session, známosti
 drizzle/migrations/     SQL migrácie (spúšťa ich wrangler)
 ```
-
-## Prihlásenie cez Google
-
-Kým Resend nemá overenú doménu, e-mailový odkaz príde len vlastníkovi účtu Resend. Prihlásenie cez Google funguje pre každého a zapne sa samo, keď sú vo Workeri nastavené `GOOGLE_CLIENT_ID` a `GOOGLE_CLIENT_SECRET`.
-
-1. [console.cloud.google.com](https://console.cloud.google.com/) → nový projekt „Po známosti“.
-2. **APIs & Services → OAuth consent screen**: typ *External*, názov aplikácie, e-mail podpory. Rozsahy stačia predvolené (`email`, `profile`, `openid`). Potom **Publish app** (pre tieto rozsahy netreba overenie od Google).
-3. **Credentials → Create credentials → OAuth client ID**: typ *Web application*.
-   - Authorized JavaScript origins: `https://poznamosti.blackpitt.workers.dev`
-   - Authorized redirect URIs: `https://poznamosti.blackpitt.workers.dev/api/auth/callback/google`
-   - Po kúpe domény pridaj aj `https://poznamosti.sk` a `https://poznamosti.sk/api/auth/callback/google`.
-4. V Cloudflare → Workers → `poznamosti` → Settings → Variables and Secrets pridaj secrets `GOOGLE_CLIENT_ID` a `GOOGLE_CLIENT_SECRET`.
-
-Kto sa prihlási cez Google s rovnakým e-mailom, aký už má v aplikácii, dostane sa do svojho existujúceho účtu.

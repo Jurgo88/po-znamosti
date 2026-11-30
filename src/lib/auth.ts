@@ -19,11 +19,6 @@ type AuthOptions = {
   baseURL?: string;
 };
 
-/** Je nastavené prihlásenie cez Google? */
-export function googleEnabled(env: CloudflareEnv = getCloudflareContext().env) {
-  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
-}
-
 export function getAuth(options: AuthOptions = {}) {
   const { env } = getCloudflareContext();
   return betterAuth({
@@ -39,20 +34,16 @@ export function getAuth(options: AuthOptions = {}) {
         verification: schema.verification,
       },
     }),
-    // Prihlásenie cez Google sa zapne, keď sú nastavené GOOGLE_CLIENT_ID a GOOGLE_CLIENT_SECRET.
-    socialProviders: googleEnabled(env)
-      ? {
-          google: {
-            clientId: env.GOOGLE_CLIENT_ID!,
-            clientSecret: env.GOOGLE_CLIENT_SECRET!,
-            prompt: "select_account",
-          },
-        }
-      : undefined,
-    account: {
-      // Google overuje e-mail, takže ho bezpečne spojíme s existujúcim účtom s rovnakou adresou.
-      accountLinking: { enabled: true, trustedProviders: ["google"] },
+    // Prihlásenie e-mailom a heslom. Kým nemáme doménu, e-mail dostane len vlastník
+    // účtu Resend, takže heslo je pre ostatných jediný spôsob, ako sa znova prihlásiť.
+    emailAndPassword: {
+      enabled: true,
+      minPasswordLength: 8,
+      maxPasswordLength: 128,
     },
+    // Verejná registrácia je vypnutá: účet vznikne len cez pozvánku (route
+    // /pozvanka/[token]/pridat volá auth.api.signUpEmail priamo zo servera).
+    disabledPaths: ["/sign-up/email"],
     session: {
       expiresIn: 60 * 60 * 24 * 60, // 60 dní
       updateAge: 60 * 60 * 24,

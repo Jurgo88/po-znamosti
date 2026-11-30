@@ -10,9 +10,6 @@ declare global {
     EMAIL_FROM?: string;
     /** "1" = nový človek sa môže zaregistrovať priamo cez pozvánku, bez e-mailu. */
     INVITE_LOGIN?: string;
-    /** OAuth klient z Google Cloud; keď sú oba nastavené, zobrazí sa „Prihlásiť cez Google“. */
-    GOOGLE_CLIENT_ID?: string;
-    GOOGLE_CLIENT_SECRET?: string;
   }
 }
 

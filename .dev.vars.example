@@ -5,7 +5,3 @@ BETTER_AUTH_URL=http://localhost:3000
 RESEND_API_KEY=
 # "1" = registrácia priamo cez pozvánku, bez e-mailu.
 INVITE_LOGIN=1
-# Prihlásenie cez Google (nepovinné). Klient z console.cloud.google.com, redirect URI:
-# http://localhost:3000/api/auth/callback/google
-GOOGLE_CLIENT_ID=
-GOOGLE_CLIENT_SECRET=

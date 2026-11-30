@@ -10,6 +10,7 @@ import { getDb, schema } from "@/db";
 import { DISTRICTS } from "@/data/districts";
 import { getAuth } from "@/lib/auth";
 import { orderPair } from "@/lib/connections";
+import { hasPassword } from "@/lib/password";
 import { requireProfile, requireUser } from "@/lib/session";
 
 const INVITE_DAYS = 30;
@@ -200,4 +201,29 @@ export async function removeConnection(form: FormData) {
     .delete(schema.connection)
     .where(and(eq(schema.connection.userA, userA), eq(schema.connection.userB, userB)));
   revalidatePath("/siet");
+}
+
+/* ---------- Heslo ---------- */
+
+export async function savePassword(_prev: FormState, form: FormData): Promise<FormState> {
+  const user = await requireUser("/profil");
+  const newPassword = String(form.get("newPassword") ?? "");
+  if (newPassword.length < 8) return { error: "Heslo musí mať aspoň 8 znakov." };
+  if (newPassword.length > 128) return { error: "Heslo môže mať najviac 128 znakov." };
+  const auth = getAuth();
+  const h = await headers();
+  try {
+    if (await hasPassword(user.id)) {
+      await auth.api.changePassword({
+        body: { currentPassword: String(form.get("currentPassword") ?? ""), newPassword },
+        headers: h,
+      });
+    } else {
+      await auth.api.setPassword({ body: { newPassword }, headers: h });
+    }
+  } catch {
+    return { error: "Heslo sa nepodarilo zmeniť. Skontroluj súčasné heslo." };
+  }
+  revalidatePath("/profil");
+  return { ok: true };
 }
