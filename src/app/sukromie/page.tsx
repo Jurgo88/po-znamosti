@@ -47,6 +47,7 @@ export default function PrivacyPage() {
       <ul>
         <li>Cloudflare: hosting a databáza (dáta sú uložené v západnej Európe).</li>
         <li>Resend: odosielanie e-mailov (prihlasovacie odkazy a správy).</li>
+        <li>Google: prihlásenie cez Google účet, ak ho použiješ (dostaneme len meno, e-mail a fotku).</li>
       </ul>
 
       <h2>Ako dlho údaje uchovávame</h2>

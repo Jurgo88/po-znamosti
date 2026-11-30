@@ -7,6 +7,8 @@ import { areConnected } from "@/lib/connections";
 import { getCurrentUser } from "@/lib/session";
 import { JoinForm } from "./join-form";
 import { Chain } from "@/components/chain";
+import { GoogleButton } from "@/components/google-button";
+import { googleEnabled } from "@/lib/auth";
 
 export default async function InvitePage({
   params,
@@ -78,7 +80,19 @@ export default async function InvitePage({
           <button className="btn w-full">Prijať pozvánku</button>
         </form>
       ) : inviteLogin ? (
-        <JoinForm token={token} loginHref={loginHref} error={chyba} />
+        <div className="space-y-4">
+          {googleEnabled() && (
+            <>
+              <GoogleButton next={next} />
+              <div className="flex items-center gap-3 text-xs text-muted">
+                <span className="h-px flex-1 bg-line" />
+                alebo e-mailom
+                <span className="h-px flex-1 bg-line" />
+              </div>
+            </>
+          )}
+          <JoinForm token={token} loginHref={loginHref} error={chyba} />
+        </div>
       ) : (
         <Link href={loginHref} className="btn w-full">
           Prihlásiť sa a prijať
