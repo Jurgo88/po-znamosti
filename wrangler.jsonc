@@ -8,6 +8,10 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  // S "routes" by wrangler inak vypol *.workers.dev aj URL náhľadov. workers.dev
+  // nechávame zapnuté, aby staré odkazy presmeroval middleware na poznamosti.sk.
+  "workers_dev": true,
+  "preview_urls": true,
   // Vlastná doména (zóna poznamosti.sk je v Cloudflare).
   "routes": [
     { "pattern": "poznamosti.sk", "custom_domain": true },
