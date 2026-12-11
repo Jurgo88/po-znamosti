@@ -34,12 +34,22 @@ export function getAuth(options: AuthOptions = {}) {
         verification: schema.verification,
       },
     }),
-    // Prihlásenie e-mailom a heslom. Kým nemáme doménu, e-mail dostane len vlastník
-    // účtu Resend, takže heslo je pre ostatných jediný spôsob, ako sa znova prihlásiť.
+    // Prihlásenie e-mailom a heslom, s obnovou zabudnutého hesla e-mailom.
     emailAndPassword: {
       enabled: true,
       minPasswordLength: 8,
       maxPasswordLength: 128,
+      resetPasswordTokenExpiresIn: 60 * 60, // 1 hodina
+      // Po zmene hesla odhlási všetky zariadenia (napr. keď niekto heslo poznal).
+      revokeSessionsOnPasswordReset: true,
+      sendResetPassword: async ({ user, url }) => {
+        await sendEmail({
+          to: user.email,
+          subject: "Nové heslo do Po známosti",
+          text: `Ahoj,\n\nnové heslo si nastavíš cez tento odkaz (platí 1 hodinu):\n${url}\n\nAk si o zmenu hesla nežiadal, správu ignoruj. Tvoje heslo ostáva bez zmeny.\n\nPo známosti`,
+          html: `<p>Ahoj,</p><p>nové heslo si nastavíš cez tento odkaz (platí 1 hodinu):</p><p><a href="${url}">Nastaviť nové heslo</a></p><p>Ak si o zmenu hesla nežiadal, správu ignoruj. Tvoje heslo ostáva bez zmeny.</p>`,
+        });
+      },
     },
     // Verejná registrácia je vypnutá: účet vznikne len cez pozvánku (route
     // /pozvanka/[token]/pridat volá auth.api.signUpEmail priamo zo servera).

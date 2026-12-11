@@ -55,11 +55,13 @@ Databáza D1 `po-znamosti` už existuje (región západná Európa), migrácie s
 
 **Nové migrácie** spúšťaj pred nasadením: `npm run db:migrate:remote`. Náhľady z PR používajú samostatnú databázu `po-znamosti-preview` (blok `previews` vo `wrangler.jsonc`); nové migrácie na ňu spustíš cez `npx wrangler d1 migrations apply po-znamosti-preview --remote`.
 
-**E-maily:** kým nemáš v Resend overenú vlastnú doménu, odosielateľ je `onboarding@resend.dev` a Resend doručí e-maily iba na adresu tvojho Resend účtu. Na testovanie s kamošmi treba doménu overiť a zmeniť `EMAIL_FROM`.
+**E-maily:** odosielateľ je `noreply@poznamosti.sk` (`EMAIL_FROM` vo `wrangler.jsonc`). Doména poznamosti.sk musí byť v Resend overená (DNS záznamy DKIM, SPF a MX pre `send.poznamosti.sk` sú v zóne v Cloudflare), inak Resend e-mail odmietne.
+
+**Zabudnuté heslo:** `/zabudnute-heslo` pošle odkaz (platí 1 hodinu) a na `/nove-heslo` si človek nastaví nové heslo. Funguje aj pre účty, ktoré heslo ešte nemali. Po zmene sa odhlásia všetky zariadenia.
 
 **Registrácia cez pozvánku:** s `INVITE_LOGIN=1` (vo `wrangler.jsonc`) sa nový človek zaregistruje priamo z pozvánky, iba zadaním e-mailu, bez prihlasovacieho odkazu. Funguje len pre e-maily, ktoré ešte nemajú účet, aby sa cudzí účet nedal prevziať. Session platí 60 dní. Kto sa odhlási alebo príde z iného zariadenia, potrebuje e-mailový odkaz, teda overenú doménu.
 
-**Vlastná doména:** vo workeri → **Settings → Domains & Routes** pridaj doménu a do `vars` vo `wrangler.jsonc` doplň `"BETTER_AUTH_URL": "https://poznamosti.sk"`.
+**Vlastná doména:** poznamosti.sk a www.poznamosti.sk sú vo `wrangler.jsonc` v `routes` (custom domain). Hlavná adresa je `BETTER_AUTH_URL` = `https://poznamosti.sk`; `src/middleware.ts` presmeruje www a `poznamosti.blackpitt.workers.dev` na ňu. Lokálne si v `.dev.vars` nechaj `BETTER_AUTH_URL=http://localhost:3000`.
 
 ## Štruktúra
 

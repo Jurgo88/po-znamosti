@@ -8,6 +8,11 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  // Vlastná doména (zóna poznamosti.sk je v Cloudflare).
+  "routes": [
+    { "pattern": "poznamosti.sk", "custom_domain": true },
+    { "pattern": "www.poznamosti.sk", "custom_domain": true }
+  ],
   "services": [
     {
       // Odkaz na samého seba, meno sa musí zhodovať s menom workera
@@ -24,18 +29,18 @@
     }
   ],
   "vars": {
-    // Kým nie je vlastná doména, BETTER_AUTH_URL nenastavuj: adresa sa zistí z požiadavky.
-    // Po pripojení domény pridaj: "BETTER_AUTH_URL": "https://poznamosti.sk"
-    // Odosielateľ musí byť z domény overenej v Resend (dovtedy onboarding@resend.dev).
-    "EMAIL_FROM": "Po známosti <onboarding@resend.dev>",
-    // "1" = kto má platnú pozvánku, zaregistruje sa bez e-mailového odkazu.
-    // Kým Resend nemá overenú doménu, je to jediná cesta, ako sa pridajú noví ľudia.
+    // Verejná adresa aplikácie. www a *.workers.dev presmeruje middleware sem.
+    "BETTER_AUTH_URL": "https://poznamosti.sk",
+    // Odosielateľ musí byť z domény overenej v Resend.
+    "EMAIL_FROM": "Po známosti <noreply@poznamosti.sk>",
+    // "1" = kto má platnú pozvánku, zaregistruje sa e-mailom a heslom priamo z pozvánky.
     "INVITE_LOGIN": "1"
   },
   // Náhľady z PR (Workers Builds) bežia na samostatnej testovacej databáze, nie na ostrej.
   "previews": {
+    // Náhľady bežia na vlastnej *.workers.dev adrese, preto bez BETTER_AUTH_URL.
     "vars": {
-      "EMAIL_FROM": "Po známosti <onboarding@resend.dev>",
+      "EMAIL_FROM": "Po známosti <noreply@poznamosti.sk>",
       "INVITE_LOGIN": "1"
     },
     "d1_databases": [
