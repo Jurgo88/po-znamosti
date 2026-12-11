@@ -34,6 +34,16 @@ export function getAuth(options: AuthOptions = {}) {
         verification: schema.verification,
       },
     }),
+    // Prihlásenie e-mailom a heslom. Kým nemáme doménu, e-mail dostane len vlastník
+    // účtu Resend, takže heslo je pre ostatných jediný spôsob, ako sa znova prihlásiť.
+    emailAndPassword: {
+      enabled: true,
+      minPasswordLength: 8,
+      maxPasswordLength: 128,
+    },
+    // Verejná registrácia je vypnutá: účet vznikne len cez pozvánku (route
+    // /pozvanka/[token]/pridat volá auth.api.signUpEmail priamo zo servera).
+    disabledPaths: ["/sign-up/email"],
     session: {
       expiresIn: 60 * 60 * 24 * 60, // 60 dní
       updateAge: 60 * 60 * 24,

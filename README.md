@@ -23,6 +23,11 @@ npm run dev                           # http://localhost:3000
 
 Bez `RESEND_API_KEY` sa prihlasovací odkaz neposiela, ale vypíše sa do konzoly, kde beží `npm run dev`.
 
+## Prihlásenie
+
+- **E-mail a heslo** (hlavný spôsob). Heslo si človek nastaví pri registrácii cez pozvánku alebo v profile. Verejná registrácia (`/api/auth/sign-up/email`) je vypnutá, účet vznikne len cez pozvánku.
+- **Odkaz na e-mail** (magic link). Kým Resend nemá overenú doménu, príde len vlastníkovi účtu Resend. Zabudnuté heslo sa zatiaľ obnoviť nedá; po overení domény pribudne obnova e-mailom.
+
 Ukážka produkčného buildu priamo vo Workers runtime: `npm run preview`.
 
 ## Zmena databázy

@@ -22,7 +22,7 @@ export default async function LoginPage({
             <IconMail size={22} />
           </span>
           <h1 className="text-[26px] leading-tight font-bold tracking-tight">Prihlásenie</h1>
-          <p className="text-muted">Zadaj e-mail a pošleme ti odkaz na prihlásenie. Bez hesla.</p>
+          <p className="text-muted">Prihlás sa e-mailom a heslom.</p>
         </div>
         <LoginForm next={next} />
       </div>
