@@ -76,18 +76,22 @@ export function LoginForm({ next }: { next: string }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
+          <p className="mt-1 text-right text-sm">
+            <Link href="/zabudnute-heslo" className="text-muted underline">
+              Zabudnuté heslo?
+            </Link>
+          </p>
         </div>
       )}
       {state === "error" &&
         (mode === "password" ? (
           <p className="text-sm text-red-700">
-            Nesprávny e-mail alebo heslo. Ak si heslo ešte nemáš nastavené, prihlás sa odkazom na
-            e-mail a heslo si nastav v profile.
+            Nesprávny e-mail alebo heslo. Ak si heslo zabudol alebo ho ešte nemáš, nastav si nové
+            cez „Zabudnuté heslo“.
           </p>
         ) : (
           <p className="text-sm text-red-700">
-            Odkaz sa nepodarilo poslať. Kým nemáme vlastnú doménu, odkaz na e-mail dostanú len
-            niektorí. Prihlás sa heslom, alebo ak ešte nemáš účet, popros známeho o pozvánku.
+            Odkaz sa nepodarilo poslať. Skús to o chvíľu znova alebo sa prihlás heslom.
           </p>
         ))}
       <button type="submit" className="btn w-full" disabled={state === "sending"}>
