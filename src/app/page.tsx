@@ -2,7 +2,50 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/session";
 import { Avatar } from "@/components/avatar";
 import { Chain } from "@/components/chain";
+import { JsonLd } from "@/components/json-ld";
 import { IconArrowRight, IconMail, IconNetwork, IconVouch } from "@/components/icons";
+import { SITE } from "@/lib/site";
+
+export const metadata = { alternates: { canonical: "/" } };
+
+/** Kto sme a čo je táto stránka – pre Google a AI vyhľadávače. */
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE.url}/#organization`,
+      name: SITE.name,
+      url: SITE.url,
+      email: SITE.email,
+      logo: `${SITE.url}/icons/icon-512.png`,
+      areaServed: { "@type": "Country", name: "Slovensko" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      alternateName: "poznamosti.sk",
+      description: SITE.description,
+      inLanguage: "sk",
+      publisher: { "@id": `${SITE.url}/#organization` },
+    },
+    {
+      "@type": "WebApplication",
+      "@id": `${SITE.url}/#app`,
+      name: SITE.name,
+      url: SITE.url,
+      description: SITE.description,
+      applicationCategory: "LifestyleApplication",
+      operatingSystem: "Web, Android, iOS",
+      inLanguage: "sk",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+      publisher: { "@id": `${SITE.url}/#organization` },
+    },
+  ],
+};
 
 const STEPS = [
   {
@@ -31,6 +74,7 @@ export default async function Home({
   const { zmazane } = await searchParams;
   return (
     <div className="space-y-12 sm:space-y-16 sm:py-4">
+      <JsonLd data={STRUCTURED_DATA} />
       {zmazane && <p className="notice">Tvoj účet bol zmazaný.</p>}
       <section className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
         <div className="space-y-6">
@@ -51,11 +95,15 @@ export default async function Home({
             jedného známeho.
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-            <Link href={user ? "/hladat" : "/prihlasenie"} className="btn min-w-56">
-              {user ? "Hľadať v sieti" : "Začať s e-mailom"}
+            <Link href={user ? "/hladat" : "/ako-to-funguje"} className="btn min-w-56">
+              {user ? "Hľadať v sieti" : "Ako to funguje"}
               <IconArrowRight size={18} />
             </Link>
-            {!user && <span className="text-sm text-muted">Bez hesla. Pošleme ti odkaz.</span>}
+            {!user && (
+              <span className="text-sm text-muted">
+                Do siete sa dostaneš cez pozvánku od známeho.
+              </span>
+            )}
           </div>
         </div>
 
@@ -102,7 +150,12 @@ export default async function Home({
 
       {/* Kroky spojené čiarou ako reťaz */}
       <section className="rounded-ui border border-hair bg-white p-6 shadow-card sm:p-8">
-        <p className="eyebrow">Ako to funguje</p>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="eyebrow">Ako to funguje</h2>
+          <Link href="/ako-to-funguje" className="link text-sm">
+            Podrobne
+          </Link>
+        </div>
         <ol className="relative mt-6 grid gap-8 sm:grid-cols-3 sm:gap-10">
           <span aria-hidden className="absolute top-5 right-[calc(33.333%-1.5rem)] left-5 hidden h-0.5 bg-brand-200 sm:block" />
           {STEPS.map(({ title, text, Icon }, i) => (
@@ -120,6 +173,26 @@ export default async function Home({
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="grid gap-6 border-t border-hair pt-10 sm:grid-cols-[1fr_1.4fr] sm:gap-10">
+        <h2 className="text-xl font-bold tracking-tight text-balance">
+          Ako nájsť spoľahlivého majstra na Slovensku
+        </h2>
+        <div className="space-y-3 leading-relaxed text-muted">
+          <p>
+            Najlepšieho stolára, elektrikára či účtovníčku zvyčajne nájdeš tak, že sa opýtaš známych.
+            Po známosti z toho robí sieť: vidíš, za koho sa zaručili tvoji známi a ich známi, aj s
+            ich vlastnou vetou o tom, čo pre nich majster robil.
+          </p>
+          <p>
+            Profily a kontakty nie sú verejné, vidia ich len ľudia v tvojej sieti. Používanie je
+            zadarmo.{" "}
+            <Link href="/caste-otazky" className="link">
+              Časté otázky
+            </Link>
+          </p>
+        </div>
       </section>
     </div>
   );

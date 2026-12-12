@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/session";
 import { DesktopNav, MobileTabBar, ProfileLink } from "@/components/nav";
 import { IconPlus } from "@/components/icons";
 import { INSTALL_CAPTURE_SCRIPT, InstallPrompt, ServiceWorkerRegister } from "@/components/pwa";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const ubuntu = Ubuntu({
@@ -14,9 +15,36 @@ const ubuntu = Ubuntu({
 });
 
 export const metadata: Metadata = {
-  title: "Po známosti",
-  description: "Nájdi overených remeselníkov a služby cez ľudí, ktorých poznáš.",
-  applicationName: "Po známosti",
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.title, template: `%s · ${SITE.name}` },
+  description: SITE.description,
+  applicationName: SITE.name,
+  keywords: [
+    "odporúčanie majstra",
+    "overený remeselník",
+    "služby od známych",
+    "odporúčania známych",
+    "stolár na mieru",
+    "elektrikár",
+    "inštalatér",
+    "Slovensko",
+  ],
+  authors: [{ name: SITE.name, url: SITE.url }],
+  openGraph: {
+    type: "website",
+    locale: SITE.locale,
+    siteName: SITE.name,
+    url: "/",
+    title: SITE.title,
+    description: SITE.description,
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: "Po známosti – reťaz Ty, známy, majster" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+    images: [SITE.ogImage],
+  },
   // iPhone: spustenie z plochy bez lišty Safari, vlastný názov a ikona.
   appleWebApp: {
     capable: true,
@@ -101,7 +129,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <LogoMark className="scale-90" />
               Odporúčania len od ľudí, ktorých poznáš.
             </p>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
+              <Link href="/ako-to-funguje" className="hover:text-ink hover:underline">
+                Ako to funguje
+              </Link>
+              <Link href="/caste-otazky" className="hover:text-ink hover:underline">
+                Časté otázky
+              </Link>
               <Link href="/sukromie" className="hover:text-ink hover:underline">
                 Ochrana súkromia
               </Link>

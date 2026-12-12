@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LEGAL_UPDATED, OPERATOR } from "@/data/legal";
 
-export const metadata: Metadata = { title: "Podmienky používania · Po známosti" };
+export const metadata: Metadata = {
+  title: "Podmienky používania",
+  description: "Pravidlá používania aplikácie Po známosti: účet, odporúčania, zodpovednosť a čo nie je dovolené.",
+  alternates: { canonical: "/podmienky" },
+};
 
 export default function TermsPage() {
   return (

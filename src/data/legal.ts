@@ -8,3 +8,5 @@ export const OPERATOR = {
 };
 
 export const LEGAL_UPDATED = "29. 11. 2026";
+/** To isté vo formáte ISO pre sitemap.xml. */
+export const LEGAL_UPDATED_ISO = "2026-11-29";
