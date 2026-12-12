@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LEGAL_UPDATED, OPERATOR } from "@/data/legal";
 
-export const metadata: Metadata = { title: "Ochrana súkromia · Po známosti" };
+export const metadata: Metadata = {
+  title: "Ochrana súkromia",
+  description: "Aké osobné údaje Po známosti spracúva, kto ich vidí, ako dlho ich uchovávame a aké máš práva.",
+  alternates: { canonical: "/sukromie" },
+};
 
 export default function PrivacyPage() {
   return (
