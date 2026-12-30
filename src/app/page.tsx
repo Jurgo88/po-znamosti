@@ -4,6 +4,7 @@ import { Avatar } from "@/components/avatar";
 import { Chain } from "@/components/chain";
 import { JsonLd } from "@/components/json-ld";
 import { IconArrowRight, IconMail, IconNetwork, IconVouch } from "@/components/icons";
+import { GUIDES, guidePath } from "@/data/guides";
 import { SITE } from "@/lib/site";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -192,6 +193,16 @@ export default async function Home({
               Časté otázky
             </Link>
           </p>
+          <p>Na čo sa pýtať pred začatím prác:</p>
+          <ul className="flex flex-wrap gap-2 text-ink">
+            {GUIDES.map((g) => (
+              <li key={g.slug}>
+                <Link href={guidePath(g)} className="chip">
+                  {g.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

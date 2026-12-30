@@ -133,6 +133,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/ako-to-funguje" className="hover:text-ink hover:underline">
                 Ako to funguje
               </Link>
+              <Link href="/sluzby" className="hover:text-ink hover:underline">
+                Ako nájsť majstra
+              </Link>
               <Link href="/caste-otazky" className="hover:text-ink hover:underline">
                 Časté otázky
               </Link>

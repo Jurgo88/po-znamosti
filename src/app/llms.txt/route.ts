@@ -1,5 +1,6 @@
 import { CATEGORIES } from "@/data/categories";
 import { FAQ } from "@/data/faq";
+import { GUIDES, guidePath } from "@/data/guides";
 import { SITE } from "@/lib/site";
 
 /**
@@ -25,6 +26,10 @@ Dôležité:
 - [Úvod](${SITE.url}/): čo je Po známosti a pre koho je
 - [Ako to funguje](${SITE.url}/ako-to-funguje): pozvanie známych, zaručenie sa, hľadanie cez dva kroky, priamy kontakt
 - [Časté otázky](${SITE.url}/caste-otazky): odpovede na najčastejšie otázky
+
+## Rady pred výberom majstra
+
+${GUIDES.map((g) => `- [${g.title}](${SITE.url}${guidePath(g)}): ${g.description}`).join("\n")}
 
 ## Časté otázky
 
